@@ -14,6 +14,14 @@ on:
 
 concurrency: preview-${{ github.ref }}
 
+# pr-preview-action pushes previews to the gh-pages branch (contents: write) and
+# the sticky-comment steps create/update the preview comment (pull-requests: write).
+# Without this block the token falls back to the repo default, which lacks
+# pull-requests: write and causes "Resource not accessible by integration".
+permissions:
+  contents: write
+  pull-requests: write
+
 env:
   PREVIEW_BRANCH: gh-pages
 jobs:
